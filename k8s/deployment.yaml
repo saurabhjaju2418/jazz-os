@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jazz-os
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: jazz-os}
+  template:
+    metadata:
+      labels: {app: jazz-os}
+    spec:
+      containers:
+        - name: jazz-os
+          image: jazz-os:latest
+          ports: [{containerPort: 80}]
+          readinessProbe:
+            httpGet: {path: /, port: 80}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 250m, memory: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jazz-os
+spec:
+  selector: {app: jazz-os}
+  ports: [{port: 80, targetPort: 80}]

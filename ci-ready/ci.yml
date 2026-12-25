@@ -1,0 +1,14 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate files
+        run: |
+          test -f README.md
+          test -f index.html
+          test -f Dockerfile
+      - name: Docker build
+        run: docker build -t jazz-os:ci .
